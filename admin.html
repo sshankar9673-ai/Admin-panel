@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+</head>
+
+<body>
+  
+</body>
+
+</html><!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TSR OVERLORD — ABSOLUTE CONTROLLER MATRIX</title>
+    <!-- Tailwind CSS Engine -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        body { background-color: #090d16; color: #f1f5f9; font-family: monospace; }
+        .admin-box { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border: 1px solid #334155; }
+    </style>
+</head>
+<body class="pt-6 pb-24 px-4 max-w-md mx-auto">
+
+    <div id="master-admin-wrapper">
+        <!-- Secure Access Authentication Gate -->
+        <div id="admin-gatekeeper" class="min-h-[80vh] flex flex-col justify-center">
+            <div class="text-center mb-6">
+                <span class="text-4xl">🔱</span>
+                <h2 class="text-lg font-black text-white tracking-widest mt-2">TSR CONTROL MAIN CORE</h2>
+            </div>
+            <div class="admin-box p-6 rounded-2xl space-y-4 shadow-xl">
+                <input type="password" id="master-pass" placeholder="ENTER MASTER SECURITY KEY" class="w-full bg-black px-4 py-3 rounded-xl border border-zinc-800 text-center text-xs tracking-widest text-cyan-400 focus:outline-none">
+                <button onclick="unlockTerminal()" class="w-full bg-cyan-600 text-white font-bold py-3 rounded-xl text-xs uppercase tracking-wider">Connect Master Switch</button>
+            </div>
+        </div>
+
+        <!-- System Administration Desktop -->
+        <div id="admin-desktop" class="hidden space-y-5">
+            
+            <div class="flex justify-between items-center bg-[#0f172a] p-4 rounded-xl border border-zinc-800">
+                <div>
+                    <h1 class="text-xs font-black text-white">TSR COMMAND NETWORK</h1>
+                    <p class="text-[9px] text-cyan-400">ADMIN CONTROL OVERLORD MATRIX</p>
+                </div>
+                <button onclick="lockTerminal()" class="bg-zinc-800 text-zinc-400 text-[9px] font-bold px-3 py-1.5 rounded-lg border border-zinc-700">DISCONNECT</button>
+            </div>
+
+            <!-- लाइव यूजर प्रोफाइल मैनेजर (बैन/अनबैन और क्रेडिट्स कंट्रोलर) -->
+            <div class="admin-box p-4 rounded-xl space-y-3">
+                <h3 class="text-xs font-black text-rose-400 uppercase tracking-wider">👤 NODE OVERRIDE SYSTEM (BAN / UNBAN)</h3>
+                <div class="flex gap-2">
+                    <input type="text" id="target-username" placeholder="दर्ज करें यूजर का नाम..." class="w-2/3 bg-black px-3 py-2 rounded-xl text-xs border border-zinc-800 text-white font-mono">
+                    <button onclick="findUser()" class="w-1/3 bg-zinc-800 border border-zinc-700 font-bold text-xs rounded-xl">Fetch Data</button>
+                </div>
+                
+                <div id="user-edit-box" class="hidden bg-black/60 p-4 rounded-xl border border-zinc-800 space-y-3 text-xs font-mono">
+                    <div class="flex justify-between border-b border-zinc-800 pb-2">
+                        <span id="val-name" class="text-white font-bold">--</span>
+                        <span id="val-status">STATUS</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>Current Units Wallet:</span>
+                        <span id="val-bal" class="text-yellow-400 font-bold">0 CR</span>
+                    </div>
+                    
+                    <div class="space-y-2 pt-1">
+                        <div>
+                            <label class="text-[9px] text-zinc-500 uppercase block mb-1">Edit Unit Wallet Balance</label>
+                            <input type="number" id="new-tokens" class="w-full bg-zinc-950 p-2.5 rounded-lg border border-zinc-800 text-xs text-yellow-400 font-mono">
+                        </div>
+                        <div>
+                            <label class="text-[9px] text-zinc-500 uppercase block mb-1">Reset Password Parameter</label>
+                            <input type="text" id="new-password" class="w-full bg-zinc-950 p-2.5 rounded-lg border border-zinc-800 text-xs text-white font-mono">
+                        </div>
+                    </div>
+
+                    <!-- मास्टर बैन / अनबैन मुख्य स्विच बटन -->
+                    <button id="ban-toggle-btn" onclick="toggleUserBan()" class="w-full py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider transition-all mt-2"></button>
+                    
+                    <div class="flex gap-2 pt-1">
+                        <button onclick="saveUserMatrix()" class="w-1/2 bg-emerald-600 font-bold py-2 rounded-lg text-[10px]">SAVE CHANGES</button>
+                        <button onclick="deleteUserAccount()" class="w-1/2 bg-zinc-800 text-red-400 font-bold text-[10px]">ERASE NODE</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- लाइव कोड डिप्लॉयमेंट (Live Code Injector) -->
+            <div class="admin-box p-4 rounded-xl border border-cyan-500/20 bg-cyan-950/5 space-y-3">
+                <h3 class="text-xs font-black text-cyan-400 tracking-wider">🛠️ INJECT LIVE SYSTEM CODE TO USER INDEX</h3>
+                <textarea id="code-user-inject" rows="5" placeholder="<!-- यहाँ नया HTML / JS कोड डालें -->" class="w-full bg-black border border-zinc-800 p-2.5 rounded-xl text-xs font-mono text-emerald-400 outline-none"></textarea>
+                <button onclick="injectUserWebsiteCode()" class="w-full bg-cyan-600 text-white font-bold py-2.5 rounded-xl text-xs uppercase">Deploy Live Changes</button>
+                <button onclick="resetUserInjectedCode()" class="w-full bg-zinc-900 text-zinc-500 text-[10px] py-1.5 rounded-lg font-bold">Reset User View To Default</button>
+            </div>
+
+            <!-- क्रेडिट्स जनरेटर टूल (Bulk Credit Injector) -->
+            <div class="admin-box p-4 rounded-xl space-y-3">
+                <h3 class="text-xs font-black text-yellow-400 tracking-wider">⭐ BULK CREDIT INJECTOR</h3>
+                <div class="space-y-2">
+                    <input type="text" id="gen-username" placeholder="सटीक यूजर का नाम डालें" class="w-full bg-black border border-zinc-800 p-2.5 rounded-xl text-xs text-white">
+                    <input type="number" id="gen-tokens-count" placeholder="क्रेडिट्स संख्या दर्ज करें" class="w-full bg-black border border-zinc-800 p-2.5 rounded-xl text-xs text-yellow-400">
+                    <button onclick="generateUnlimitedTokens()" class="w-full bg-yellow-500 text-black font-black py-2.5 rounded-xl text-xs uppercase">Load Credits Instantly</button>
+                </div>
+            </div>
+
+            <!-- पेमेंट अप्रूवल हब (Live UTR Payment Ledger) -->
+            <div class="admin-box p-4 rounded-xl space-y-3">
+                <h3 class="text-xs font-black text-emerald-400 uppercase">💸 Incoming UTR Payment Inbound</h3>
+                <div id="admin-pay-box" class="space-y-2 max-h-56 overflow-y-auto"></div>
+            </div>
+
+            <!-- ग्लोबल सिस्टम सेटिंग्स (Live Broadcast System & QR Sync) -->
+            <div class="admin-box p-4 rounded-xl space-y-3">
+                <h3 class="text-xs font-black text-zinc-400 uppercase">📢 Notification Ticker Line</h3>
+                <textarea id="cfg-global-notice" rows="2" placeholder="वेबसाइट पर चलने वाला लाइव नोटिस डालें..." class="w-full bg-black p-2 rounded-xl text-xs border border-zinc-800 text-white"></textarea>
+                <button onclick="saveGlobalNotice()" class="w-full bg-zinc-900 text-white py-2 rounded-xl text-[10px] font-bold border border-zinc-800">Publish Broadcast</button>
+                <div class="pt-2">
+                    <label class="block text-[10px] text-zinc-500 uppercase mb-1">Dynamic Payment QR Photo Link</label>
+                    <input type="file" id="cfg-qr-file" accept="image/*" class="w-full text-xs text-zinc-400">
+                </div>
+            </div>
+
+            <!-- बॉट ऑर्डर कतार स्ट्रीम -->
+            <div class="admin-box p-4 rounded-xl space-y-3">
+                <h3 class="text-xs font-black text-white uppercase">📋 Live Queue Bot Streams</h3>
+                <button onclick="bulkCompleteOrders()" class="w-full bg-zinc-900 border border-zinc-800 text-yellow-400 text-[10px] font-bold py-1.5 rounded-lg mb-2">Bulk Approve All Queues</button>
+                <div id="admin-orders-box" class="space-y-3 max-h-80 overflow-y-auto"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let uDB, ordersStream, payRequests, editingUser = null;
+
+        function injectUserWebsiteCode() {
+            localStorage.setItem("tsrInjectedUserCode", document.getElementById('code-user-inject').value);
+            alert("🚀 कोड लाइव यूजर स्क्रीन पर इंजेक्ट कर दिया गया है।");
+        }
+
+        function resetUserInjectedCode() {
+            if(confirm("यूजर व्यू रीसेट करें?")) {
+                localStorage.setItem("tsrInjectedUserCode", "");
+                document.getElementById('code-user-inject').value = "";
+                alert("Reset Done.");
+            }
+        }
+
+        function loadGlobalData() {
+            uDB = JSON.parse(localStorage.getItem("tsrUsersDatabase")) || {};
+            ordersStream = JSON.parse(localStorage.getItem("tsrGlobalOrders")) || [];
+            payRequests = JSON.parse(localStorage.getItem("tsrPayRequests")) || [];
+        }
+
+        function commitGlobalData() {
+            localStorage.setItem("tsrUsersDatabase", JSON.stringify(uDB));
+            localStorage.setItem("tsrGlobalOrders", JSON.stringify(ordersStream));
+            localStorage.setItem("tsrPayRequests", JSON.stringify(payRequests));
+        }
+
+        function unlockTerminal() {
+            if(document.getElementById('master-pass').value === "TSRGAMER980") {
+                document.getElementById('admin-gatekeeper').classList.add('hidden');
+                document.getElementById('admin-desktop').classList.remove('hidden');
+                document.getElementById('code-user-inject').value = localStorage.getItem("tsrInjectedUserCode") || "";
+                syncUI(); setupPhotoListener();
+            } else { alert("❌ Unauthorized Admin Passkey!"); }
+        }
+
+        function lockTerminal() { document.getElementById('admin-desktop').classList.add('hidden'); document.getElementById('admin-gatekeeper').classList.remove('hidden'); }
+
+        function syncUI() { loadGlobalData(); renderPayRequests(); renderAdminOrders(); }
+
+        function generateUnlimitedTokens() {
+            loadGlobalData();
+            let targetUser = document.getElementById('gen-username').value.trim().toLowerCase();
+            let tokensCount = parseInt(document.getElementById('gen-tokens-count').value);
+            if(!targetUser || isNaN(tokensCount) || tokensCount <= 0) return alert("Fill data layout complete.");
+            if(!uDB[targetUser]) return alert("Target index missing.");
+
+            uDB[targetUser].tokens = (uDB[targetUser].tokens || 0) + tokensCount;
+            commitGlobalData(); syncUI();
+            alert(`✅ Added ${tokensCount} credits into account @${targetUser}`);
+            document.getElementById('gen-username').value = ""; document.getElementById('gen-tokens-count').value = "";
+        }
+
+        function saveGlobalNotice() { localStorage.setItem("tsrGlobalNotice", document.getElementById('cfg-global-notice').value.trim()); alert("Broadcast notice active."); }
+
+        function setupPhotoListener() {
+            document.getElementById('cfg-qr-file').addEventListener('change', function(e) {
+                let file = e.target.files[0]; if(!file) return;
+                let r = new FileReader(); r.onload = function(ev) { localStorage.setItem("tsrAdminQRPhoto", ev.target.result); alert("QR Image Matched."); };
+                r.readAsDataURL(file);
+            });
+        }
+
+        function findUser() {
+            loadGlobalData(); let u = document.getElementById('target-username').value.trim().toLowerCase();
+            if(uDB[u]) { 
+                editingUser = u; if(uDB[u].isBanned === undefined) uDB[u].isBanned = false;
+                document.getElementById('val-name').innerText = u; 
+                document.getElementById('val-bal').innerText = uDB[u].tokens || 0; 
+                document.getElementById('new-tokens').value = uDB[u].tokens || 0; 
+                document.getElementById('new-password').value = uDB[u].password; 
+
+                let statusEl = document.getElementById('val-status'); let banBtn = document.getElementById('ban-toggle-btn');
+                if(uDB[u].isBanned) {
+                    statusEl.innerText = "BANNED / LOCKED"; statusEl.className = "text-[10px] px-2 py-0.5 rounded font-bold bg-red-950 text-red-400 border border-red-900";
+                    banBtn.innerText = "🔓 ACTIVATE / UNBAN NODE"; banBtn.className = "w-full bg-emerald-600 text-white py-2 rounded-xl text-xs font-bold shadow-lg";
+                } else {
+                    statusEl.innerText = "ACTIVE NODE"; statusEl.className = "text-[10px] px-2 py-0.5 rounded font-bold bg-cyan-950 text-cyan-400 border border-cyan-900";
+                    banBtn.innerText = "⛔ TERMINATE / BAN NODE SLOT"; banBtn.className = "w-full bg-red-600 text-white py-2 rounded-xl text-xs font-bold shadow-lg";
+                }
+                document.getElementById('user-edit-box').classList.remove('hidden'); 
+            } else { alert("Data record missing."); }
+        }
+
+        function toggleUserBan() { if(!editingUser) return; loadGlobalData(); uDB[editingUser].isBanned = !uDB[editingUser].isBanned; commitGlobalData(); findUser(); syncUI(); }
+        function saveUserMatrix() { uDB[editingUser].tokens = parseInt(document.getElementById('new-tokens').value) || 0; uDB[editingUser].password = document.getElementById('new-password').value.trim(); commitGlobalData(); findUser(); syncUI(); alert("Data Matrix Saved."); }
+        function deleteUserAccount() { if(confirm("Erase profile completely?")) { delete uDB[editingUser]; commitGlobalData(); syncUI(); document.getElementById('user-edit-box').classList.add('hidden'); } }
+
+        function renderPayRequests() {
+            let box = document.getElementById('admin-pay-box'); let pend = payRequests.filter(r => r.status === 'Pending');
+            if(pend.length === 0) { box.innerHTML = `<p class="text-xs text-center text-zinc-600">No pending ledger entries.</p>`; return; }
+            box.innerHTML = pend.map(r => `
+                <div class="p-3 bg-black border border-zinc-800 rounded-xl text-xs space-y-1">
+                    <div class="flex justify-between"><span>User: <b>${r.user}</b></span><span class="text-emerald-400 font-bold">₹${r.amount}</span></div>
+                    <div class="text-[10px] text-zinc-500">UTR: <span class="select-all text-zinc-300 font-bold">${r.utr}</span></div>
+                    <div class="flex gap-2 pt-1"><button onclick="approvePayment('${r.user}', ${r.amount}, ${r.id})" class="w-1/2 bg-emerald-600 text-white py-1 rounded font-bold text-[10px]">APPROVE</button><button onclick="denyPayment(${r.id})" class="w-1/2 bg-zinc-800 text-zinc-400 py-1 rounded text-[10px]">DENY</button></div>
+                </div>`).join('');
+        }
+
+        function approvePayment(user, amt, id) {
+            loadGlobalData(); if(uDB[user]) { let addedTokens = Math.floor(amt / 10) || 1; uDB[user].tokens = (uDB[user].tokens || 0) + addedTokens; }
+            let idx = payRequests.findIndex(r => r.id === id); if(idx !== -1) payRequests.splice(idx, 1); commitGlobalData(); syncUI();
+        }
+        function denyPayment(id) { loadGlobalData(); let idx = payRequests.findIndex(r => r.id === id); if(idx !== -1) payRequests.splice(idx, 1); commitGlobalData(); syncUI(); }
+
+        function renderAdminOrders() {
+            let box = document.getElementById('admin-orders-box'); if(ordersStream.length === 0) { box.innerHTML = `<p class="text-xs text-center text-zinc-600">Queue clean.</p>`; return; }
+            box.innerHTML = ordersStream.map(o => `
+                <div class="p-3 rounded-xl border bg-black/40 ${o.status === 'Completed' ? 'border-zinc-900 text-zinc-600' : 'border-cyan-900'} text-xs space-y-1">
+                    <div class="flex justify-between text-[9px]"><span>Node ID: ${o.id}</span><span>${o.status.toUpperCase()}</span></div>
+                    <p>👤 Account: ${o.user}<br>🎯 Target UID: <span class="text-cyan-400 select-all font-bold">${o.guild}</span><br>🤖 Load: ${o.bots} BOTS PACK</p>
+                    ${o.status === 'Pending' ? `<button onclick="completeOrder('${o.id}')" class="w-full bg-cyan-600 text-white py-1.5 rounded-lg text-[10px] font-bold mt-1 uppercase">Approve Stream</button>` : ''}
+                </div>`).join('');
+        }
+
+        function completeOrder(id) { let t = ordersStream.find(o => o.id === id); if(t) { t.status = "Completed"; commitGlobalData(); syncUI(); } }
+        function bulkCompleteOrders() { loadGlobalData(); ordersStream.forEach(o => o.status = 'Completed'); commitGlobalData(); syncUI(); alert("All active streams authorized."); }
+        
+        setInterval(() => { if(!document.getElementById('admin-desktop').classList.contains('hidden')) syncUI(); }, 1500);
+    </script>
+</body>
+</html>
